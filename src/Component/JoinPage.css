@@ -1,0 +1,91 @@
+.join-page{
+background:#f6f7fb;
+min-height:100vh;
+padding:40px 20px;
+font-family:Arial;
+}
+
+.header{
+text-align:center;
+margin-bottom:30px;
+}
+
+.form-card{
+max-width:750px;
+margin:auto;
+background:white;
+padding:35px;
+border-radius:18px;
+box-shadow:0 10px 30px rgba(0,0,0,0.08);
+}
+
+.grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:16px;
+}
+
+.input{
+display:flex;
+flex-direction:column;
+margin-bottom:18px;
+}
+
+.input label{
+margin-bottom:6px;
+font-size:14px;
+}
+
+input,select,textarea{
+padding:12px;
+border-radius:8px;
+border:1px solid #ddd;
+}
+
+textarea{
+min-height:90px;
+}
+
+.tags{
+display:flex;
+flex-wrap:wrap;
+gap:8px;
+margin-bottom:8px;
+}
+
+.tags span{
+background:#e8e8ff;
+padding:6px 10px;
+border-radius:20px;
+cursor:pointer;
+font-size:13px;
+}
+
+.consent{
+display:flex;
+gap:10px;
+margin:20px 0;
+}
+
+.submit-btn{
+width:100%;
+padding:14px;
+border:none;
+border-radius:10px;
+font-size:16px;
+color:white;
+background:linear-gradient(90deg,#8b3dff,#2d6bff);
+cursor:pointer;
+}
+
+@media (max-width:700px){
+
+.grid{
+grid-template-columns:1fr;
+}
+
+.form-card{
+padding:25px;
+}
+
+}
