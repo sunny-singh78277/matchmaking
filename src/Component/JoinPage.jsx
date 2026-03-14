@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import "./JoinPage.css";
 import { db } from "../FireBase";
 import { collection, addDoc, Timestamp } from "firebase/firestore";
@@ -23,7 +23,24 @@ function JoinPage() {
 
   const [movieInput, setMovieInput] = useState("");
   const [musicInput, setMusicInput] = useState("");
+  const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
+  useEffect(() => {
+  const handleResize = () => {
+    setIsMobile(window.innerWidth < 768);
+  };
 
+  window.addEventListener("resize", handleResize);
+
+  return () => window.removeEventListener("resize", handleResize);
+}, []);
+const handleTagKey = (e, type) => {
+
+  if (!isMobile && (e.key === "," || e.key === "Enter")) {
+    e.preventDefault();
+    addTag(e.target.value, type);
+  }
+
+};
   const handleChange = (e) => {
     setFormData({
       ...formData,
@@ -73,7 +90,29 @@ function JoinPage() {
     });
 
   };
+ const addTag = (value, type) => {
 
+  const tag = value.trim();
+
+  if (!tag) return;
+
+  if (type === "movies" && formData.movies.length < 5) {
+    setFormData({
+      ...formData,
+      movies: [...formData.movies, tag]
+    });
+    setMovieInput("");
+  }
+
+  if (type === "music" && formData.music.length < 5) {
+    setFormData({
+      ...formData,
+      music: [...formData.music, tag]
+    });
+    setMusicInput("");
+  }
+
+};
   /* SUBMIT */
 
   const handleSubmit = async (e) => {
@@ -171,52 +210,88 @@ function JoinPage() {
           <input name="instagram" onChange={handleChange}/>
         </div>
 
-        {/* INTERESTS */}
+      {/* INTERESTS */}
 
-        <h2>Interests</h2>
+<h2>Interests</h2>
 
-        <div className="input">
+{/* FAVORITE MOVIES */}
 
-          <label>Favorite Movies</label>
+<div className="input">
 
-          <div className="tags">
-            {formData.movies.map((tag, index) => (
-              <span key={index} onClick={() => removeTag("movies", index)}>
-                {tag} ✕
-              </span>
-            ))}
-          </div>
+  <label>Favorite Movies</label>
 
-          <input
-            value={movieInput}
-            onChange={(e)=>setMovieInput(e.target.value)}
-            onKeyDown={(e)=>handleTagInput(e,"movies")}
-            placeholder="Type movie names and press comma"
-          />
+  <div className="tags">
+    {formData.movies.map((tag, index) => (
+      <span key={index} onClick={() => removeTag("movies", index)}>
+        {tag} ✕
+      </span>
+    ))}
+  </div>
 
-        </div>
+  <div className="tag-input">
 
-        <div className="input">
+    <input
+      value={movieInput}
+      onChange={(e) => setMovieInput(e.target.value)}
+      onKeyDown={(e) => handleTagKey(e, "movies")}
+      placeholder="Type movie and press comma"
+    />
 
-          <label>Favorite Music</label>
+    {isMobile && (
+      <button
+        type="button"
+        className="add-btn"
+        onClick={() => addTag(movieInput, "movies")}
+      >
+        +
+      </button>
+    )}
 
-          <div className="tags">
-            {formData.music.map((tag, index) => (
-              <span key={index} onClick={() => removeTag("music", index)}>
-                {tag} ✕
-              </span>
-            ))}
-          </div>
+  </div>
 
-          <input
-            value={musicInput}
-            onChange={(e)=>setMusicInput(e.target.value)}
-            onKeyDown={(e)=>handleTagInput(e,"music")}
-            placeholder="Type songs and press comma"
-          />
+  <small>{formData.movies.length}/5 tags added</small>
 
-        </div>
+</div>
 
+
+{/* FAVORITE MUSIC */}
+
+<div className="input">
+
+  <label>Favorite Music / Songs</label>
+
+  <div className="tags">
+    {formData.music.map((tag, index) => (
+      <span key={index} onClick={() => removeTag("music", index)}>
+        {tag} ✕
+      </span>
+    ))}
+  </div>
+
+  <div className="tag-input">
+
+    <input
+      value={musicInput}
+      onChange={(e) => setMusicInput(e.target.value)}
+      onKeyDown={(e) => handleTagKey(e, "music")}
+      placeholder="Type song and press comma"
+    />
+
+    {isMobile && (
+      <button
+        type="button"
+        className="add-btn"
+        onClick={() => addTag(musicInput, "music")}
+      >
+        +
+      </button>
+    )}
+
+  </div>
+
+  <small>{formData.music.length}/5 tags added</small>
+
+</div>
         {/* PERSONALITY */}
 
         <h2>Personality</h2>
